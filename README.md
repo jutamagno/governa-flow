@@ -119,9 +119,10 @@ The `LineageReasoningAgent` directly adapts the KG-Agent architecture —
 LLM + toolbox + knowledge memory iteration — applied to OpenMetadata as
 the knowledge graph substrate.
 
-### [3] Schema Lineage Extraction at Scale (Microsoft Research, 2025)
-"Schema Lineage Extraction at Scale: Multilingual Pipelines, Composite
+### [3] Schema Lineage Extraction at Scale (Yin et al., 2025)
+Yin J., Chen Y-W., Lee M-L., Liu X. "Schema Lineage Extraction at Scale: Multilingual Pipelines, Composite
 Evaluation, and Language-Model Benchmarks." arXiv:2508.07179, 2025.
+https://arxiv.org/abs/2508.07179
 
 Defines the *semantic drift* concept that `SemanticDriftDetector` operationalises.
 Motivates the local Ollama approach due to enterprise privacy constraints.
@@ -260,21 +261,6 @@ make up → make seed → python scripts/run_demo.py --real-llm
 The data generator, S3 client, and Kafka publisher are each tested in
 isolation but never together against real services.
 
-### Citations requiring verification
-
-Two citations in this README are flagged as needing manual verification
-before this repository is made public:
-
-- **[3]** `arXiv:2508.07179` — dated August 2025, at the model knowledge
-  cutoff. The DOI should be confirmed to exist and to say what this README
-  claims before sharing with recruiters.
-- **[4]** Euno Research, "Data Lineage in the Age of AI" — a blog post
-  from a small vendor. Confirm the URL resolves and the trust propagation
-  pattern described here is actually in that post.
-
-Citations [1] (Li et al., MDPI Electronics 2025) and [2] (KG-Agent,
-arXiv:2402.11163) are from before the knowledge cutoff and are verifiable.
-
 ### Next concrete tasks
 
 1. **`git init` and push to GitHub** — the project has no version history.
@@ -288,14 +274,12 @@ arXiv:2402.11163) are from before the knowledge cutoff and are verifiable.
    the data generator, Kafka publisher, and S3 client all work
    end-to-end before sharing the repo link.
 
-4. **Verify citations [3] and [4]** — see above.
-
-5. **Grafana provisioning config** — add
+4. **Grafana provisioning config** — add
    `infra/grafana/provisioning/dashboards/governa-flow.yaml` so the
    dashboard auto-loads when Grafana starts instead of requiring a
    manual import.
 
-6. **Benchmark with a real LLM** — run
+5. **Benchmark with a real LLM** — run
    `python benchmark/run_benchmark.py --real-llm` with `qwen2.5:7b`
    and update the results table in this README and in
    `benchmark/README.md`. The heuristic mock baseline of 77.8% F1 is
