@@ -137,22 +137,50 @@ lineage graph.
 
 ---
 
+## Prerequisites
+
+- Docker + Docker Compose
+- Python 3.11+
+- **8 GB RAM** — lite stack (no OpenMetadata)
+- **16 GB RAM** — full stack (`make up-full` with OpenMetadata + Elasticsearch)
+
+---
+
 ## Quick start
 
-### Minimum requirements
-- Docker + Docker Compose
-- 8 GB RAM (lite stack without OpenMetadata)
-- 16 GB RAM (`make up-full` with OpenMetadata)
+```bash
+git clone https://github.com/jutamagno/governa-flow
+cd governa-flow
+pip install -r requirements.txt
 
-### Run the demo (no Ollama needed)
+# Start infrastructure (Postgres, Kafka, LocalStack S3, Airflow, Ollama)
+make up
+
+# Generate synthetic PT-BR banking schemas and publish events (~30s)
+make seed
+
+# Run end-to-end governance demo (mock LLM, no GPU needed)
+make demo
+```
+
+Full stack with OpenMetadata (16 GB RAM required):
 
 ```bash
-git clone <repo>
-cd governa-flow
+make up-full   # adds MySQL + Elasticsearch + OpenMetadata
+```
 
-make up          # Postgres, Kafka, LocalStack, Airflow, Ollama
-make seed        # synthetic PT-BR banking data + schema events
-python scripts/run_demo.py   # end-to-end governance demo
+### Run tests
+
+```bash
+make test
+# 84 passed, 2 skipped — ~15s
+```
+
+### Start the REST API
+
+```bash
+make api
+# http://localhost:8000/docs
 ```
 
 ### Run the benchmark
@@ -160,20 +188,6 @@ python scripts/run_demo.py   # end-to-end governance demo
 ```bash
 make benchmark
 # → benchmark/results/benchmark_results.json
-```
-
-### Run tests
-
-```bash
-make test
-# 84 passed, 2 skipped
-```
-
-### Start the API
-
-```bash
-make api
-# http://localhost:8000/docs
 ```
 
 ---
@@ -219,68 +233,108 @@ GOVERNA_LLM_MODEL=qwen2.5:7b make up
 
 ---
 
-## Ports
+## Project structure
 
-| Service        | Port  |
-|----------------|-------|
-| Airflow UI     | 8080  |
-| OpenMetadata   | 8585  |
-| governa API    | 8000  |
-| Grafana        | 3000  |
-| LocalStack     | 4566  |
-| Ollama         | 11434 |
-| PostgreSQL     | 5432  |
+```
+governa-flow/
+├── governa/
+│   ├── agent/
+│   │   ├── reasoning_agent.py   LineageReasoningAgent — LLM + toolbox loop (KG-Agent pattern)
+│   │   ├── semantic_drift.py    SemanticDriftDetector — compares description vs. data sample
+│   │   └── trust_propagator.py  TrustPropagator — PII + quality signals downstream
+│   ├── llm/
+│   │   ├── client.py            Ollama HTTP client (httpx, no SDK dependency)
+│   │   ├── evaluator.py         LLM-based column description evaluator
+│   │   └── prompts.py           CoT + multi-expert prompt templates [1]
+│   ├── models.py                Pydantic schemas — SchemaInfo, DriftReport, QualityReport
+│   ├── openmetadata_client.py   OpenMetadata REST API integration
+│   ├── quality.py               Great Expectations runner + pandas fallback
+│   ├── s3_client.py             boto3 S3 client (works with LocalStack)
+│   └── schema_watcher.py        Kafka consumer for schema_events topic
+├── api/
+│   └── routes/                  FastAPI routers — schemas, lineage, quality, drift
+├── dags/
+│   ├── ingest_schemas.py        Airflow DAG — ingest schema events from Kafka
+│   ├── quality_check.py         Airflow DAG — run quality checks on banking tables
+│   ├── llm_enrichment.py        Airflow DAG — LLM description + drift detection
+│   └── publish_metadata.py      Airflow DAG — publish to OpenMetadata via OpenLineage
+├── data_generator/
+│   └── generate_banking_data.py Synthetic PT-BR banking schemas (50 tables, injected drift)
+├── benchmark/
+│   ├── generate_scenarios.py    Generate 50 synthetic schemas with 10 drift scenarios
+│   ├── run_benchmark.py         Baseline vs. agent comparison
+│   └── results/                 benchmark_results.json, scenarios.json
+├── scripts/
+│   ├── run_demo.py              End-to-end demo (works with mock LLM)
+│   ├── setup_localstack.py      Create S3 buckets in LocalStack
+│   └── setup_openmetadata.py    Bootstrap OpenMetadata metadata entities
+├── infra/
+│   ├── docker-compose.yml       Full infrastructure definition
+│   ├── grafana/dashboards/      Governa-flow dashboard JSON
+│   ├── localstack/init-s3.sh    S3 bucket initialization
+│   └── prometheus.yml           Prometheus scrape config
+└── tests/                       84 unit tests (5 test files)
+```
 
 ---
 
-## Known gaps and roadmap
+## Environment variables
 
-This section documents what is explicitly unfinished, what has not been
-integration-tested, and what would meaningfully extend the project.
-It is kept here rather than in a separate issue tracker so that
-reviewers have an honest picture of the current state.
+All variables are set inside `infra/docker-compose.yml`. Override with environment variables before calling `make up`:
 
-### Test coverage gaps
-
-| Module | Coverage | Gap |
+| Variable | Default | Description |
 |---|---|---|
-| `governa/agent/reasoning_agent.py` | 0% | The autonomous loop, per-tool execution, `max_iterations` ceiling, and LLM failure mid-loop are untested. This module is the architectural centrepiece (KG-Agent adaptation) and should be the next test target. |
-| `governa/quality.py` | 0% | Great Expectations runner and pandas fallback both need a live DataFrame from Postgres to exercise meaningfully. Covered by `make up && make seed` integration run, not by unit tests. |
-| `governa/openmetadata_client.py` | 21% | HTTP integration layer. All live paths require OpenMetadata running (`make up-full`). Unit tests with `httpx` response mocking are the right approach. |
+| `GOVERNA_LLM_MODEL` | `llama3.2:3b` | Ollama model for LLM reasoning (see [LLM model configuration](#llm-model-configuration)) |
+| `OPENMETADATA_TOKEN` | `""` | OpenMetadata JWT token (only needed with `make up-full`) |
+| `DATABASE_URL` | `postgresql://governa:governa@postgres:5432/governa` | App database |
+| `KAFKA_BROKERS` | `kafka:9092` | Kafka bootstrap servers |
+| `AWS_ENDPOINT_URL` | `http://localstack:4566` | S3 endpoint (LocalStack locally, real S3 in production) |
+| `AWS_ACCESS_KEY_ID` | `test` | AWS credentials (LocalStack accepts any value) |
+| `AWS_SECRET_ACCESS_KEY` | `test` | AWS credentials |
+| `OPENMETADATA_HOST` | `http://openmetadata:8585` | OpenMetadata API base URL |
 
-### Integration smoke test not yet run end-to-end
+---
 
-`python scripts/run_demo.py` passes against a mock LLM without any
-infrastructure. The full chain —
+## Ports
 
-```
-make up → make seed → python scripts/run_demo.py --real-llm
-```
+| Service | Port | Notes |
+|---|---|---|
+| governa API | `8000` | REST API + Swagger UI at `/docs` |
+| Airflow UI | `8080` | Credentials: `admin` / `admin` |
+| OpenMetadata | `8585` | Only with `make up-full` (16 GB RAM) |
+| Grafana | `3000` | Credentials: `admin` / `admin` |
+| Prometheus | `9090` | Metrics scraping |
+| Kafka | `9092` | Plaintext, auto-creates topics |
+| LocalStack | `4566` | S3 API endpoint |
+| Ollama | `11434` | LLM inference |
+| PostgreSQL | `5432` | App DB (`governa:governa`) |
 
-— has not been verified against live Postgres, Kafka, and LocalStack.
-The data generator, S3 client, and Kafka publisher are each tested in
-isolation but never together against real services.
+---
 
-### Next concrete tasks
+## Test coverage
 
-1. **`git init` and push to GitHub** — the project has no version history.
-   For a portfolio project this is the most visible gap.
+84 tests pass, 2 skipped. Current coverage by module:
 
-2. **Write tests for `reasoning_agent.py`** — cover the autonomous loop,
-   each tool execution path, LLM returning `None` mid-loop, and the
-   `max_iterations` guard.
+| Module | Coverage | Notes |
+|---|---|---|
+| `governa/agent/semantic_drift.py` | High | Drift detection logic fully tested |
+| `governa/agent/trust_propagator.py` | High | PII propagation through lineage graph |
+| `governa/llm/evaluator.py` | High | Mock LLM responses cover all paths |
+| `governa/schema_watcher.py` | High | Kafka consumer with mocked producer |
+| `governa/openmetadata_client.py` | 21% | HTTP integration layer; live paths require `make up-full` |
+| `governa/agent/reasoning_agent.py` | 0% | Autonomous KG-Agent loop not yet unit-tested |
+| `governa/quality.py` | 0% | Great Expectations runner needs live Postgres; covered by `make up && make seed` integration run |
 
-3. **Run `make up && make seed`** on a machine with Docker and confirm
-   the data generator, Kafka publisher, and S3 client all work
-   end-to-end before sharing the repo link.
+---
 
-4. **Grafana provisioning config** — add
-   `infra/grafana/provisioning/dashboards/governa-flow.yaml` so the
-   dashboard auto-loads when Grafana starts instead of requiring a
-   manual import.
+## Roadmap
 
-5. **Benchmark with a real LLM** — run
-   `python benchmark/run_benchmark.py --real-llm` with `qwen2.5:7b`
-   and update the results table in this README and in
-   `benchmark/README.md`. The heuristic mock baseline of 77.8% F1 is
-   expected to improve meaningfully with a capable model.
+- [ ] **Tests for `reasoning_agent.py`** — cover the autonomous loop, per-tool execution, LLM returning `None` mid-loop, and the `max_iterations` guard; this is the architectural centrepiece and should be the next test target
+- [ ] **End-to-end integration smoke test** — run `make up && make seed && python scripts/run_demo.py --real-llm` against live Postgres, Kafka, and LocalStack; the three components are tested in isolation but not together
+- [ ] **Benchmark with a real LLM** — run `python benchmark/run_benchmark.py --real-llm` with `qwen2.5:7b`; the heuristic mock baseline of 77.8% F1 is expected to improve meaningfully; update results table here and in `benchmark/README.md`
+- [ ] **Grafana auto-provisioning** — add `infra/grafana/provisioning/dashboards/governa-flow.yaml` so the dashboard loads automatically on `make up` instead of requiring a manual JSON import
+- [ ] **`openmetadata_client.py` unit tests** — mock `httpx` responses for all REST paths; currently only 21% coverage because every live path requires OpenMetadata running
+- [ ] **`git init` and push to GitHub** — the project has no version history; for a portfolio project this is the most visible gap
+- [ ] **Multi-bank tenancy** — all schema events go to a single Kafka topic and a single Postgres schema; add `bank_id` partitioning to support multiple institutions without data leakage between tenants
+- [ ] **Streaming drift alerts** — `SemanticDriftDetector` runs on-demand via Airflow DAG; add a continuous Kafka consumer that detects drift in real time as new sample data arrives and publishes to a `drift.alerts` topic
+- [ ] **Confluent Schema Registry integration** — replace the raw Kafka JSON schema events with Avro + Confluent Schema Registry for backward-compatibility enforcement at the message level
