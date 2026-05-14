@@ -1,0 +1,901 @@
+{
+  "total": 50,
+  "drift_count": 10,
+  "stable_count": 40,
+  "generated_at": "2026-05-13T16:48:38.545264",
+  "scenarios": [
+    {
+      "scenario_id": "stable_01",
+      "table_name": "tb_cliente",
+      "col_name": "id_cliente",
+      "dtype": "integer",
+      "nullable": false,
+      "stored_description": "Unique auto-increment customer identifier.",
+      "current_samples": [
+        "83811",
+        "14593",
+        "3279",
+        "97197",
+        "36049"
+      ],
+      "expected_drift": false,
+      "expected_drift_type": "none",
+      "drift_explanation": ""
+    },
+    {
+      "scenario_id": "stable_02",
+      "table_name": "tb_cliente",
+      "col_name": "nm_cliente",
+      "dtype": "varchar(120)",
+      "nullable": false,
+      "stored_description": "Full legal name of the account holder.",
+      "current_samples": [
+        "Ana Silva",
+        "João Santos",
+        "Maria Costa",
+        "Pedro Lima",
+        "Carla Rocha"
+      ],
+      "expected_drift": false,
+      "expected_drift_type": "none",
+      "drift_explanation": ""
+    },
+    {
+      "scenario_id": "stable_03",
+      "table_name": "tb_cliente",
+      "col_name": "dt_nascimento",
+      "dtype": "date",
+      "nullable": false,
+      "stored_description": "Customer date of birth in ISO 8601 format.",
+      "current_samples": [
+        "1985-03-15",
+        "1990-07-22",
+        "1978-11-01",
+        "2000-04-30",
+        "1965-09-14"
+      ],
+      "expected_drift": false,
+      "expected_drift_type": "none",
+      "drift_explanation": ""
+    },
+    {
+      "scenario_id": "stable_04",
+      "table_name": "tb_cliente",
+      "col_name": "cd_uf",
+      "dtype": "char(2)",
+      "nullable": false,
+      "stored_description": "Brazilian state abbreviation (UF) of customer address.",
+      "current_samples": [
+        "SP",
+        "RJ",
+        "MG",
+        "RS",
+        "BA"
+      ],
+      "expected_drift": false,
+      "expected_drift_type": "none",
+      "drift_explanation": ""
+    },
+    {
+      "scenario_id": "stable_05",
+      "table_name": "tb_cliente",
+      "col_name": "ds_email",
+      "dtype": "varchar(120)",
+      "nullable": true,
+      "stored_description": "Customer email address for notifications.",
+      "current_samples": [
+        "a@b.com",
+        "c@d.com",
+        "e@f.com",
+        "g@h.com",
+        "i@j.com"
+      ],
+      "expected_drift": false,
+      "expected_drift_type": "none",
+      "drift_explanation": ""
+    },
+    {
+      "scenario_id": "stable_06",
+      "table_name": "tb_conta",
+      "col_name": "nr_conta",
+      "dtype": "varchar(12)",
+      "nullable": false,
+      "stored_description": "Bank account number including check digit.",
+      "current_samples": [
+        "123456-7",
+        "234567-8",
+        "345678-9",
+        "456789-0",
+        "567890-1"
+      ],
+      "expected_drift": false,
+      "expected_drift_type": "none",
+      "drift_explanation": ""
+    },
+    {
+      "scenario_id": "stable_07",
+      "table_name": "tb_conta",
+      "col_name": "cd_tipo_conta",
+      "dtype": "char(2)",
+      "nullable": false,
+      "stored_description": "Account type: CC (checking), CP (savings), CI (investment).",
+      "current_samples": [
+        "CC",
+        "CP",
+        "CC",
+        "CI",
+        "CP"
+      ],
+      "expected_drift": false,
+      "expected_drift_type": "none",
+      "drift_explanation": ""
+    },
+    {
+      "scenario_id": "stable_08",
+      "table_name": "tb_conta",
+      "col_name": "vl_saldo_stable",
+      "dtype": "numeric",
+      "nullable": false,
+      "stored_description": "Current account balance, always non-negative.",
+      "current_samples": [
+        "500.00",
+        "1200.00",
+        "75.50",
+        "3000.00",
+        "10.00"
+      ],
+      "expected_drift": false,
+      "expected_drift_type": "none",
+      "drift_explanation": ""
+    },
+    {
+      "scenario_id": "stable_09",
+      "table_name": "tb_conta",
+      "col_name": "fl_ativo",
+      "dtype": "boolean",
+      "nullable": false,
+      "stored_description": "Whether the account is currently active.",
+      "current_samples": [
+        "True",
+        "True",
+        "False",
+        "True",
+        "True"
+      ],
+      "expected_drift": false,
+      "expected_drift_type": "none",
+      "drift_explanation": ""
+    },
+    {
+      "scenario_id": "stable_10",
+      "table_name": "tb_transacao",
+      "col_name": "id_transacao",
+      "dtype": "integer",
+      "nullable": false,
+      "stored_description": "Unique auto-increment transaction identifier.",
+      "current_samples": [
+        "5108603",
+        "4744854",
+        "3341057",
+        "2719583",
+        "2458591"
+      ],
+      "expected_drift": false,
+      "expected_drift_type": "none",
+      "drift_explanation": ""
+    },
+    {
+      "scenario_id": "stable_11",
+      "table_name": "tb_transacao",
+      "col_name": "ds_descricao",
+      "dtype": "varchar(200)",
+      "nullable": true,
+      "stored_description": "Free-text description provided by customer at time of transaction.",
+      "current_samples": [
+        "Pagamento aluguel",
+        "Transferência",
+        "Compra online",
+        "Saque",
+        "Depósito"
+      ],
+      "expected_drift": false,
+      "expected_drift_type": "none",
+      "drift_explanation": ""
+    },
+    {
+      "scenario_id": "stable_12",
+      "table_name": "tb_transacao",
+      "col_name": "nr_doc_externo",
+      "dtype": "varchar(40)",
+      "nullable": true,
+      "stored_description": "External document reference number from originating system.",
+      "current_samples": [
+        "DOC-001",
+        "DOC-002",
+        "DOC-003",
+        "DOC-004",
+        "DOC-005"
+      ],
+      "expected_drift": false,
+      "expected_drift_type": "none",
+      "drift_explanation": ""
+    },
+    {
+      "scenario_id": "stable_13",
+      "table_name": "tb_produto_fin",
+      "col_name": "cd_prod_fin",
+      "dtype": "char(6)",
+      "nullable": false,
+      "stored_description": "6-character product code uniquely identifying a financial product.",
+      "current_samples": [
+        "P00001",
+        "P00002",
+        "P00003",
+        "P00004",
+        "P00005"
+      ],
+      "expected_drift": false,
+      "expected_drift_type": "none",
+      "drift_explanation": ""
+    },
+    {
+      "scenario_id": "stable_14",
+      "table_name": "tb_produto_fin",
+      "col_name": "ds_prod_fin",
+      "dtype": "varchar(80)",
+      "nullable": true,
+      "stored_description": "Human-readable product name shown to customers.",
+      "current_samples": [
+        "CDB 120% CDI",
+        "LCI 95% CDI",
+        "LCA 90% CDI",
+        "Tesouro Direto",
+        "Debêntures ABC"
+      ],
+      "expected_drift": false,
+      "expected_drift_type": "none",
+      "drift_explanation": ""
+    },
+    {
+      "scenario_id": "stable_15",
+      "table_name": "tb_produto_fin",
+      "col_name": "fl_disponivel",
+      "dtype": "boolean",
+      "nullable": false,
+      "stored_description": "Whether the product is currently available for new subscriptions.",
+      "current_samples": [
+        "True",
+        "False",
+        "True",
+        "True",
+        "False"
+      ],
+      "expected_drift": false,
+      "expected_drift_type": "none",
+      "drift_explanation": ""
+    },
+    {
+      "scenario_id": "stable_16",
+      "table_name": "tb_produto_fin",
+      "col_name": "dt_vigencia",
+      "dtype": "date",
+      "nullable": false,
+      "stored_description": "Date until which the product remains valid and active.",
+      "current_samples": [
+        "2026-12-31",
+        "2027-06-30",
+        "2025-09-01",
+        "2030-01-01",
+        "2028-03-15"
+      ],
+      "expected_drift": false,
+      "expected_drift_type": "none",
+      "drift_explanation": ""
+    },
+    {
+      "scenario_id": "stable_17",
+      "table_name": "tb_perfil_risco",
+      "col_name": "id_cliente",
+      "dtype": "integer",
+      "nullable": false,
+      "stored_description": "Foreign key referencing the customer in tb_cliente.",
+      "current_samples": [
+        "77398",
+        "55303",
+        "4166",
+        "3906",
+        "12281"
+      ],
+      "expected_drift": false,
+      "expected_drift_type": "none",
+      "drift_explanation": ""
+    },
+    {
+      "scenario_id": "stable_18",
+      "table_name": "tb_perfil_risco",
+      "col_name": "qt_trans_90d",
+      "dtype": "integer",
+      "nullable": false,
+      "stored_description": "Count of approved transactions in the last 90 days.",
+      "current_samples": [
+        "55",
+        "59",
+        "129",
+        "154",
+        "6"
+      ],
+      "expected_drift": false,
+      "expected_drift_type": "none",
+      "drift_explanation": ""
+    },
+    {
+      "scenario_id": "stable_19",
+      "table_name": "tb_perfil_risco",
+      "col_name": "vl_total_90d",
+      "dtype": "numeric",
+      "nullable": false,
+      "stored_description": "Sum of all approved transaction values in the last 90 days.",
+      "current_samples": [
+        "28062.25",
+        "35800.98",
+        "35066.25",
+        "20975.99",
+        "22460.45"
+      ],
+      "expected_drift": false,
+      "expected_drift_type": "none",
+      "drift_explanation": ""
+    },
+    {
+      "scenario_id": "stable_20",
+      "table_name": "tb_perfil_risco",
+      "col_name": "vl_medio_90d",
+      "dtype": "numeric",
+      "nullable": false,
+      "stored_description": "Average transaction value over the last 90 days.",
+      "current_samples": [
+        "556.38",
+        "1738.6",
+        "1517.61",
+        "319.32",
+        "845.23"
+      ],
+      "expected_drift": false,
+      "expected_drift_type": "none",
+      "drift_explanation": ""
+    },
+    {
+      "scenario_id": "stable_21",
+      "table_name": "tb_perfil_risco",
+      "col_name": "vl_max_transac",
+      "dtype": "numeric",
+      "nullable": false,
+      "stored_description": "Maximum single transaction value in the last 90 days.",
+      "current_samples": [
+        "2778.71",
+        "2153.14",
+        "7634.94",
+        "1022.1",
+        "3799.27"
+      ],
+      "expected_drift": false,
+      "expected_drift_type": "none",
+      "drift_explanation": ""
+    },
+    {
+      "scenario_id": "stable_22",
+      "table_name": "tb_limite_credito",
+      "col_name": "id_cliente",
+      "dtype": "integer",
+      "nullable": false,
+      "stored_description": "Foreign key referencing the customer in tb_cliente.",
+      "current_samples": [
+        "47053",
+        "45083",
+        "79132",
+        "34672",
+        "5696"
+      ],
+      "expected_drift": false,
+      "expected_drift_type": "none",
+      "drift_explanation": ""
+    },
+    {
+      "scenario_id": "stable_23",
+      "table_name": "tb_limite_credito",
+      "col_name": "vl_limite_aprov",
+      "dtype": "numeric",
+      "nullable": false,
+      "stored_description": "Total approved credit limit in BRL.",
+      "current_samples": [
+        "73243.45",
+        "54086.58",
+        "97338.46",
+        "38474.9",
+        "55652.02"
+      ],
+      "expected_drift": false,
+      "expected_drift_type": "none",
+      "drift_explanation": ""
+    },
+    {
+      "scenario_id": "stable_24",
+      "table_name": "tb_limite_credito",
+      "col_name": "vl_limite_util",
+      "dtype": "numeric",
+      "nullable": false,
+      "stored_description": "Amount of the credit limit currently in use.",
+      "current_samples": [
+        "16588.09",
+        "12370.4",
+        "17234.14",
+        "11547.04",
+        "14091.44"
+      ],
+      "expected_drift": false,
+      "expected_drift_type": "none",
+      "drift_explanation": ""
+    },
+    {
+      "scenario_id": "stable_25",
+      "table_name": "tb_limite_credito",
+      "col_name": "fl_bloqueado",
+      "dtype": "boolean",
+      "nullable": false,
+      "stored_description": "Whether the credit line is blocked due to risk or default.",
+      "current_samples": [
+        "False",
+        "False",
+        "True",
+        "False",
+        "False"
+      ],
+      "expected_drift": false,
+      "expected_drift_type": "none",
+      "drift_explanation": ""
+    },
+    {
+      "scenario_id": "stable_26",
+      "table_name": "tb_limite_credito",
+      "col_name": "dt_revisao",
+      "dtype": "date",
+      "nullable": false,
+      "stored_description": "Date of the last scheduled credit limit review.",
+      "current_samples": [
+        "2025-01-15",
+        "2024-12-01",
+        "2025-03-20",
+        "2024-11-10",
+        "2025-06-01"
+      ],
+      "expected_drift": false,
+      "expected_drift_type": "none",
+      "drift_explanation": ""
+    },
+    {
+      "scenario_id": "stable_27",
+      "table_name": "tb_transacao",
+      "col_name": "cd_status_stable",
+      "dtype": "char(3)",
+      "nullable": false,
+      "stored_description": "Processing status: APR (approved), PND (pending), REJ (rejected).",
+      "current_samples": [
+        "APR",
+        "APR",
+        "PND",
+        "REJ",
+        "APR"
+      ],
+      "expected_drift": false,
+      "expected_drift_type": "none",
+      "drift_explanation": ""
+    },
+    {
+      "scenario_id": "stable_28",
+      "table_name": "tb_transacao",
+      "col_name": "vl_transacao_stable",
+      "dtype": "numeric",
+      "nullable": false,
+      "stored_description": "Transaction value in BRL, typically between 1 and 500.",
+      "current_samples": [
+        "23.87",
+        "114.72",
+        "145.4",
+        "40.82",
+        "117.16"
+      ],
+      "expected_drift": false,
+      "expected_drift_type": "none",
+      "drift_explanation": ""
+    },
+    {
+      "scenario_id": "stable_29",
+      "table_name": "tb_transacao",
+      "col_name": "cd_tipo_stable",
+      "dtype": "char(3)",
+      "nullable": false,
+      "stored_description": "Transfer type: PIX, TED, DOC, DEP, SAQ, or TAR.",
+      "current_samples": [
+        "PIX",
+        "TED",
+        "DOC",
+        "PIX",
+        "SAQ"
+      ],
+      "expected_drift": false,
+      "expected_drift_type": "none",
+      "drift_explanation": ""
+    },
+    {
+      "scenario_id": "stable_30",
+      "table_name": "tb_cliente",
+      "col_name": "nr_telefone",
+      "dtype": "varchar(20)",
+      "nullable": false,
+      "stored_description": "Customer mobile phone number including area code.",
+      "current_samples": [
+        "(11) 99999-0001",
+        "(21) 98888-0002",
+        "(31) 97777-0003"
+      ],
+      "expected_drift": false,
+      "expected_drift_type": "none",
+      "drift_explanation": ""
+    },
+    {
+      "scenario_id": "stable_31",
+      "table_name": "tb_conta",
+      "col_name": "nr_agencia",
+      "dtype": "char(4)",
+      "nullable": false,
+      "stored_description": "4-digit branch number where the account was opened.",
+      "current_samples": [
+        "0001",
+        "0042",
+        "1234",
+        "0007",
+        "0099"
+      ],
+      "expected_drift": false,
+      "expected_drift_type": "none",
+      "drift_explanation": ""
+    },
+    {
+      "scenario_id": "stable_32",
+      "table_name": "tb_produto_fin",
+      "col_name": "vl_taxa_jrs_stable",
+      "dtype": "numeric",
+      "nullable": false,
+      "stored_description": "Annual interest rate as a percentage, e.g. 12.5 means 12.5%.",
+      "current_samples": [
+        "6.01",
+        "7.7797",
+        "11.3568",
+        "8.6483",
+        "8.7018"
+      ],
+      "expected_drift": false,
+      "expected_drift_type": "none",
+      "drift_explanation": ""
+    },
+    {
+      "scenario_id": "stable_33",
+      "table_name": "tb_cliente",
+      "col_name": "dt_cadastro",
+      "dtype": "timestamp",
+      "nullable": false,
+      "stored_description": "Timestamp when the customer record was first created.",
+      "current_samples": [
+        "2021-03-01 10:00:00",
+        "2020-07-15 14:30:00",
+        "2022-11-20 09:15:00"
+      ],
+      "expected_drift": false,
+      "expected_drift_type": "none",
+      "drift_explanation": ""
+    },
+    {
+      "scenario_id": "stable_34",
+      "table_name": "tb_conta",
+      "col_name": "dt_abertura",
+      "dtype": "date",
+      "nullable": false,
+      "stored_description": "Date when the account was opened, in ISO 8601 format.",
+      "current_samples": [
+        "2020-01-15",
+        "2019-06-30",
+        "2022-03-01",
+        "2021-09-14",
+        "2023-02-28"
+      ],
+      "expected_drift": false,
+      "expected_drift_type": "none",
+      "drift_explanation": ""
+    },
+    {
+      "scenario_id": "stable_35",
+      "table_name": "tb_limite_credito",
+      "col_name": "cd_motivo_limit",
+      "dtype": "char(4)",
+      "nullable": false,
+      "stored_description": "Reason code for the applied credit limit: SCOR, REND, HIST, or CRED.",
+      "current_samples": [
+        "SCOR",
+        "REND",
+        "HIST",
+        "CRED",
+        "SCOR"
+      ],
+      "expected_drift": false,
+      "expected_drift_type": "none",
+      "drift_explanation": ""
+    },
+    {
+      "scenario_id": "stable_36",
+      "table_name": "tb_perfil_risco",
+      "col_name": "cd_score_stable",
+      "dtype": "char(1)",
+      "nullable": false,
+      "stored_description": "Risk grade on A/B/C scale where A is highest risk.",
+      "current_samples": [
+        "A",
+        "B",
+        "C",
+        "B",
+        "A"
+      ],
+      "expected_drift": false,
+      "expected_drift_type": "none",
+      "drift_explanation": ""
+    },
+    {
+      "scenario_id": "stable_37",
+      "table_name": "tb_transacao",
+      "col_name": "id_conta",
+      "dtype": "integer",
+      "nullable": false,
+      "stored_description": "Foreign key referencing the originating account in tb_conta.",
+      "current_samples": [
+        "13731",
+        "43921",
+        "17497",
+        "45995",
+        "44797"
+      ],
+      "expected_drift": false,
+      "expected_drift_type": "none",
+      "drift_explanation": ""
+    },
+    {
+      "scenario_id": "stable_38",
+      "table_name": "tb_transacao",
+      "col_name": "id_cliente",
+      "dtype": "integer",
+      "nullable": false,
+      "stored_description": "Foreign key referencing the customer in tb_cliente.",
+      "current_samples": [
+        "84940",
+        "9359",
+        "79841",
+        "83228",
+        "22432"
+      ],
+      "expected_drift": false,
+      "expected_drift_type": "none",
+      "drift_explanation": ""
+    },
+    {
+      "scenario_id": "stable_39",
+      "table_name": "tb_conta",
+      "col_name": "id_cliente",
+      "dtype": "integer",
+      "nullable": false,
+      "stored_description": "Foreign key referencing the account owner in tb_cliente.",
+      "current_samples": [
+        "70011",
+        "95569",
+        "32088",
+        "21418",
+        "60590"
+      ],
+      "expected_drift": false,
+      "expected_drift_type": "none",
+      "drift_explanation": ""
+    },
+    {
+      "scenario_id": "stable_40",
+      "table_name": "tb_cliente",
+      "col_name": "cd_agencia_stable",
+      "dtype": "char(4)",
+      "nullable": false,
+      "stored_description": "4-digit branch code identifying the customer's home branch.",
+      "current_samples": [
+        "0001",
+        "0042",
+        "1234",
+        "0007",
+        "0099"
+      ],
+      "expected_drift": false,
+      "expected_drift_type": "none",
+      "drift_explanation": ""
+    },
+    {
+      "scenario_id": "drift_01",
+      "table_name": "tb_transacao",
+      "col_name": "cd_status",
+      "dtype": "char(3)",
+      "nullable": false,
+      "stored_description": "Processing status code: APR (approved), PND (pending), or REJ (rejected).",
+      "current_samples": [
+        "NEW",
+        "EXP",
+        "ARQ",
+        "NEW",
+        "EXP"
+      ],
+      "expected_drift": true,
+      "expected_drift_type": "semantic",
+      "drift_explanation": "New status codes introduced after system migration; description not updated."
+    },
+    {
+      "scenario_id": "drift_02",
+      "table_name": "tb_transacao",
+      "col_name": "vl_transacao",
+      "dtype": "numeric",
+      "nullable": false,
+      "stored_description": "Transaction value in BRL, typically between 1 and 500.",
+      "current_samples": [
+        "45000.00",
+        "120000.50",
+        "300000.00",
+        "78000.25",
+        "210000.00"
+      ],
+      "expected_drift": true,
+      "expected_drift_type": "distribution",
+      "drift_explanation": "Corporate account onboarding increased transaction magnitudes by 100x."
+    },
+    {
+      "scenario_id": "drift_03",
+      "table_name": "tb_transacao",
+      "col_name": "cd_tipo_transac",
+      "dtype": "char(3)",
+      "nullable": false,
+      "stored_description": "Transfer type code: TED (wire transfer) or DOC (bank order).",
+      "current_samples": [
+        "PIX",
+        "PIX",
+        "PIX",
+        "TED",
+        "PIX"
+      ],
+      "expected_drift": true,
+      "expected_drift_type": "semantic",
+      "drift_explanation": "PIX launched in 2020; legacy description predates new payment rail."
+    },
+    {
+      "scenario_id": "drift_04",
+      "table_name": "tb_cliente",
+      "col_name": "nr_cpf",
+      "dtype": "varchar(14)",
+      "nullable": false,
+      "stored_description": "Brazilian tax ID (CPF) stored as 11 unformatted digits e.g. 12345678900.",
+      "current_samples": [
+        "123.456.789-00",
+        "987.654.321-01",
+        "111.222.333-44"
+      ],
+      "expected_drift": true,
+      "expected_drift_type": "semantic",
+      "drift_explanation": "ETL pipeline changed CPF storage format to include punctuation."
+    },
+    {
+      "scenario_id": "drift_05",
+      "table_name": "tb_conta",
+      "col_name": "dt_abertura",
+      "dtype": "date",
+      "nullable": false,
+      "stored_description": "Account opening date in ISO 8601 format (YYYY-MM-DD).",
+      "current_samples": [
+        "1672531200",
+        "1704067200",
+        "1640995200",
+        "1609459200"
+      ],
+      "expected_drift": true,
+      "expected_drift_type": "semantic",
+      "drift_explanation": "Upstream system started emitting UNIX timestamps instead of date strings."
+    },
+    {
+      "scenario_id": "drift_06",
+      "table_name": "tb_cliente",
+      "col_name": "cd_agencia",
+      "dtype": "char(4)",
+      "nullable": false,
+      "stored_description": "4-digit branch code identifying the customer's home branch.",
+      "current_samples": [
+        "12345",
+        "67890",
+        "11111",
+        "22222",
+        "33333"
+      ],
+      "expected_drift": true,
+      "expected_drift_type": "semantic",
+      "drift_explanation": "New branch coding system extended codes from 4 to 5 digits."
+    },
+    {
+      "scenario_id": "drift_07",
+      "table_name": "tb_produto_fin",
+      "col_name": "vl_taxa_jrs",
+      "dtype": "numeric",
+      "nullable": false,
+      "stored_description": "Annual interest rate, typically between 5% and 15%.",
+      "current_samples": [
+        "0.05",
+        "0.12",
+        "0.08",
+        "0.115",
+        "0.095"
+      ],
+      "expected_drift": true,
+      "expected_drift_type": "distribution",
+      "drift_explanation": "Rate representation changed from percentage (12.5) to decimal (0.125)."
+    },
+    {
+      "scenario_id": "drift_08",
+      "table_name": "tb_produto_fin",
+      "col_name": "cd_modalidade",
+      "dtype": "char(3)",
+      "nullable": false,
+      "stored_description": "Fixed-income product category: CDB, LCI, or LCA.",
+      "current_samples": [
+        "ETF",
+        "FII",
+        "BDR",
+        "ETF",
+        "FII"
+      ],
+      "expected_drift": true,
+      "expected_drift_type": "semantic",
+      "drift_explanation": "Platform expanded to variable-income products; column repurposed."
+    },
+    {
+      "scenario_id": "drift_09",
+      "table_name": "tb_perfil_risco",
+      "col_name": "cd_score_risco",
+      "dtype": "char(1)",
+      "nullable": false,
+      "stored_description": "Risk grade on A/B/C scale where A is highest risk.",
+      "current_samples": [
+        "ALTO",
+        "BAIXO",
+        "MEDIO",
+        "ALTO",
+        "MEDIO"
+      ],
+      "expected_drift": true,
+      "expected_drift_type": "semantic",
+      "drift_explanation": "Risk model v2 replaced letter grades with Portuguese text labels."
+    },
+    {
+      "scenario_id": "drift_10",
+      "table_name": "tb_conta",
+      "col_name": "vl_saldo",
+      "dtype": "numeric",
+      "nullable": false,
+      "stored_description": "Current account balance in BRL, always non-negative.",
+      "current_samples": [
+        "-500.00",
+        "-1200.00",
+        "-75.50",
+        "-3000.00",
+        "300.00"
+      ],
+      "expected_drift": true,
+      "expected_drift_type": "semantic",
+      "drift_explanation": "Credit line feature enabled overdraft; balance can now be negative."
+    }
+  ]
+}
